@@ -62,6 +62,7 @@ textarea::placeholder { color: var(--soft); opacity: 1; }
 .said .q { font-weight: 650; margin-top: 6px; }
 .said .notice { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
 .said.alert { background: var(--alert-bg); border-color: var(--alert); font-weight: 600; }
+.said.alert { margin-bottom: 18px; }
 .said a { color: inherit; }
 .busy { color: var(--soft); }
 
@@ -82,6 +83,10 @@ textarea::placeholder { color: var(--soft); opacity: 1; }
 .stop button { font-size: 15px; padding: 8px 0; }
 
 .dock { position: sticky; bottom: 0; padding: 10px 0 calc(12px + env(safe-area-inset-bottom)); background: var(--bg); z-index: 2; }
+.dock .composer { padding: 8px 12px; }
+.dock .composer textarea { min-height: 28px; max-height: 110px; }
+.dock .actions { margin-top: 4px; }
+@media (max-height: 700px) { .dock { position: static; } }
 footer { color: var(--soft); font-size: 14px; margin-top: 18px; }
 dialog { border: 0; border-radius: 12px; padding: 22px; background: var(--card); color: var(--ink); width: min(460px, calc(100vw - 32px)); }
 dialog::backdrop { background: rgb(0 0 0 / .5); }

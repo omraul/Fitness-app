@@ -74,6 +74,8 @@ function renderSaid() {
   const box = $("#said");
   box.hidden = !busy && !last;
   box.className = "said" + (last?.safety?.level && last.safety.level !== "none" && !busy ? " alert" : "");
+  // An emergency message goes above the plan, not below it.
+  if (box.classList.contains("alert")) $("#sign").before(box); else $("#sign").after(box);
   if (busy) return box.replaceChildren(el("p", { className: "busy", textContent: "Working out what this changes…" }));
   if (!last) return;
   const flagged = last.safety?.level && last.safety.level !== "none";
@@ -161,7 +163,7 @@ async function opened() {
 function composer(host, placeholder, id) {
   host.append($("#dockTpl").content.cloneNode(true));
   const form = $("form", host), area = $("textarea", host), file = $("input[type=file]", host), mic = $(".mic", host), box = $(".attached", host), err = $(".err", host);
-  area.id = id; $("label", host).htmlFor = id; area.placeholder = placeholder;
+  area.id = id; if (id === "msgDay") area.rows = 1; $("label", host).htmlFor = id; area.placeholder = placeholder;
   let photo = null, rec = null;
   const fail = (m) => { err.textContent = m; err.hidden = !m; };
   const clearPhoto = () => { photo = null; box.hidden = true; file.value = ""; };

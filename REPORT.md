@@ -1,85 +1,124 @@
-# Report: [Your app's name]
+# Report: Next Stop
 
 **[Your full name] · Roll No. [roll number]**
 
-> Up to 2,500 words, not counting tables, screenshots and references. Bullet points are fine. Submit this file as it is, or export it to `REPORT.pdf` and commit that instead. Delete these guidance lines (starting with `>`) before you submit.
+> **DRAFT.** Every **[TO DO]** needs something only you can supply: reviews you read, people you spoke to, live AI results, your user test. The rankings and arguments are proposals. Change them where your evidence disagrees, open every source before citing it, then delete this note.
 
 ## Q1. Why do health apps fail?
 
-> Evidence: at least 30 low-rated reviews across two or three apps, at least three people who tried a health app and stopped, and at least two published sources.
+Published figures agree on the size of the problem. A meta-analysis of 17 studies of apps for chronic disease found a pooled dropout rate of 43% [1]. Industry benchmarks put day-30 retention for health and fitness apps at roughly 3–8%, depending on the source [2].
 
 **My three most important reasons, ranked:**
 
-1. **[Reason]**: [evidence, with sources]
-2. **[Reason]**: [evidence]
-3. **[Reason]**: [evidence]
+1. **The plan assumes a day the user doesn't have.** One late meeting breaks it, and the app's only response is a red mark. Using American time-use data, Christian linked longer commutes to less sleep, exercise and food preparation [3]. The people with the least slack get the same plan as everyone else.
+   - Reviews: **[TO DO: __ of 30, with two short quotes]**
+   - People: **[TO DO: quote]**
+2. **The app hands work to the user.** Cordeiro et al. surveyed 141 current and lapsed food journalers and analysed 5,526 forum posts. They found that entering food reliably was a barrier, and people called it "too much effort" [4].
+   - Reviews: **[TO DO]** · People: **[TO DO]**
+3. **After a lapse, coming back feels like failing.** The same study describes "negative nudges", where the tool itself pushes people the wrong way [4]. By contrast, Sharif and Shu found people persisted better with goals that had planned slack, an "emergency reserve" [5].
+   - Reviews: **[TO DO]** · People: **[TO DO]**
+
+**The class guesses.** An analysis of about 450 recent MyFitnessPal reviews found 206 with one or two stars, of which 143 blamed an update, a bug or the paywall [6]. That supports H2 (too expensive), but it explains anger more than quiet quitting: people who drift away after a bad week rarely write a review. That is why I ranked price below these three. **[TO DO: does your own count of 30 agree? If price or bugs come first, say so and argue it.]**
 
 ## Q2. Who exactly is your customer?
 
-**Who they are, what they are trying to get done, what they have tried, and why it did not work:**
+**Neha, 25, is five months into her first analyst job.** (She is a made-up composite. **[TO DO: adjust her to match the people you interviewed.]**) She leaves at 7:45 am, travels 1 hour 40 minutes each way by local train and auto, and gets home around 8:30 pm, or 9:30 when a review runs late. She shares a flat, is vegetarian and eats eggs.
 
-**Customers I considered and rejected, and why:**
+**What she is trying to get done:** not a target weight. She wants to stop feeling that the job has taken over her body, without a second job managing it.
 
-**How this choice follows from Q1:**
+**What she has tried:** a calorie app, dropped when logging a shared sabzi took longer than eating it; a gym membership, used for three weeks; a "from Monday" plan, several times.
+
+**Why it did not work:** each one was a plan for a good day. At 8:40 pm on a train, tired, with a delivery app open, she needs one decision, not a dashboard.
+
+**Customers I considered and rejected:**
+
+| Customer | Why not |
+|---|---|
+| Hostel student on mess food | Has little control over the menu, so a better plan changes little. Limited ability to pay (class notes, session 2). |
+| Parent newly told their sugar is borderline | The need is strong, but useful help comes close to medical advice, which this app must not give. |
+| Adults over 60 | Their routine is steadier, so replanning, my main idea, matters least. |
+
+**How this follows from Q1:** reason 1 is worst for someone whose evenings are unpredictable and whose slack goes on travel. She also meets reasons 2 and 3 at the same moment: tired, late, and already "off plan".
 
 ## Q3. What does AI do in my app that ordinary software could not?
 
-**What the AI decides, what it does on its own, and what it must never do:**
+A button can record "skipped". It cannot read "review late chala, abhi Dadar pe hoon, ghar pe sirf anda hai" and work out that the walk is over, there is no time to cook, and dinner should be eggs. In Next Stop that message *is* the interface. There are no logging forms.
 
-**Test results:**
+| | |
+|---|---|
+| **It decides** | What a message, voice note or photo means for tonight. Which stops to shrink, move or drop. What to eat, given time, place and budget. |
+| **It does on its own** | On opening, it checks the day against past weeks and changes the line *before* it breaks, or decides to stay silent. It spots patterns, but asks before remembering one. |
+| **It must never** | Add a stop to a running day, carry a miss forward, reopen something done, give calorie or weight numbers, diagnose, or advise on medicine. |
+
+The limits are not only in the prompt. `lib/core.js` enforces the structural ones after every reply: extra stops are discarded, past times are corrected, and sentences with calorie figures, doses or common diagnoses are removed. Red flags such as chest pain are matched by fixed rules in English, Hinglish and Hindi *before* the AI is called, and voice notes are checked after transcription. The AI can also raise a safety message, and then the plan is left alone.
+
+**Known limits.** "Proactive" means when the app is opened: it does not send notifications. The red-flag list will miss unusual phrasing and can fire on "no chest pain". Rate limiting is basic. Plans past midnight are not handled.
+
+**Test results.** **[TO DO: run `npm run test:ai -- https://your-app.vercel.app`, paste the table here and judge each row yourself. Then add at least one photo and one Hinglish voice note by hand. Keep the failures in.]**
 
 | # | Input | What the AI did | Good enough? |
 |---|---|---|---|
 | 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
-| 6 | | | |
-| 7 | | | |
-| 8 | | | |
-| 9 | | | |
-| 10 | | | |
 
 ## Q4. What I will build, and what I will leave out
 
-| ID | Feature | Build now / Later / Never | Reason |
+| ID | Feature | Decision | Reason |
 |---|---|---|---|
-| F01 | Food photo to calories | | |
-| F02 | Profile and goals | | |
-| F03 | Activity tracking | | |
-| F04 | Diet plan | | |
-| F05 | Progress tracker | | |
-| F06 | Sleep tracking | | |
-| F07 | Challenges and motivation | | |
-| F08 | AI health coach | | |
-| F09 | Catch-up planning | | |
-| F10 | Reports | | |
-| F11 | Wearables | | |
-| F12 | Subscription tiers | | |
-| F13 | Free consultation | | |
-| F14 | Community activities | | |
-| F15 | Emergency: hospital | | |
-| F16 | Emergency: caretaker or nurse | | |
-| F17 | Guardian access | | |
-| F18 | Friends groups | | |
-| N01 | [Any feature you added] | | |
+| F01 | Food photo to calories | Never | Photos are accepted to understand a situation, not to count. Counts are often wrong for home food (D06, D11) and don't help at 8:40 pm. |
+| F02 | Profile and goals | Build now | Cut to one message about a normal weekday. No BMI, no goal weight, no "how I want to look" image. |
+| F03 | Activity tracking | Never | Her phone already counts steps. The app needs to know only whether the walk happened. |
+| F04 | Diet plan | Build now | Changed: a few easy meals, no calorie deficit. |
+| F05 | Progress tracker | Never | Targets, fasting hours and supplement offers bring back reason 3. |
+| F06 | Sleep tracking | Later | Commuting costs sleep, so it matters, but tracking it doesn't give it back. |
+| F07 | Challenges and motivation | Never | She doesn't lack motivation. She lacks a plan for bad evenings. |
+| F08 | AI health coach | Build now | Changed: it edits the day rather than chatting about it. Voice yes, video no. |
+| F09 | Catch-up planning | Build now | Turned around: the plan gets lighter, and misses are never owed. This is the core. |
+| F10 | Reports | Never | Nobody in her situation needs a monthly PDF. |
+| F11 | Wearables | Later | Useful only if it removes a question the app now asks (D05). |
+| F12 | Subscription tiers | Later | Prove people return in week four before charging. |
+| F13 | Free consultation | Never | Needs qualified staff. The app points to a doctor instead. |
+| F14 | Community activities | Never | Needs free weekends and local partners. |
+| F15 | Emergency: hospital | Build now | Only a clear "call 112" message. The app must not act as an emergency service. |
+| F16 | Emergency: caretaker or nurse | Never | A different customer. |
+| F17 | Guardian access | Never | She is an adult, and being watched adds guilt. |
+| F18 | Friends groups | Never | Comparison can put people off: the journaling study found problems with social features [4]. |
+| N01 | Reroute from one messy message | Build now | Answers reasons 1 and 2. |
+| N02 | Patterns, remembered only with consent | Build now | Turns the third late Thursday into a plan. |
+| N03 | An easier fallback on every stop | Build now | Planned slack, following [5]. |
+| N04 | Reminder timed to the commute home | Later | The strongest next step, but it needs notifications and a server. |
 
-**The core experience** (first two minutes, and a normal day), with screenshots:
+### The core experience
 
-**My three hardest calls** (what I weighed, what I chose, what would change my mind):
+**First two minutes.** She describes a weekday in her own words. A line of three or four small stops appears. The next one fills a yellow station board, with an easier fallback under it.
 
-1.
-2.
-3.
+**A normal day.** She opens it once or twice. If the day is on track, she taps "Did it". If not, she says so in one line and the board changes. "Undo" is always there. Missed stops fade out and tomorrow starts clean.
+
+| Starting | After "late ho gaya" (demo mode) | A red flag |
+|---|---|---|
+| ![Start screen](docs/screenshots/start.png) | ![Rerouted evening](docs/screenshots/rerouted.png) | ![Emergency message](docs/screenshots/red-flag.png) |
+
+**[TO DO: add screenshots of the live AI, including a voice note or photo.]**
+
+### My three hardest calls
+
+1. **No calorie counting at all.** It is what people expect from a health app, and some will leave without it. I chose to drop it because the effort drives people away and the numbers are unreliable for home food. *Would change my mind:* most test users asking for a number in their first week.
+2. **Never carrying a miss forward.** The class wanted catch-up planning, and some users will feel this is too soft. I chose it because debt makes returning harder. *Would change my mind:* people who get a make-up option coming back more often after a bad week than people who don't.
+3. **Letting the AI change the plan without asking first.** Asking is safer but adds a step for a tired person. I chose to act, mark what changed and offer undo, and to ask only before *remembering* something. *Would change my mind:* undo being used on more than about one change in five.
 
 ## Q5. User test
 
-**Who tested it, what they did, what confused them, and what I changed:**
+**Live app:** **[TO DO: link]**
+
+**[TO DO: who tested it, what they did, what confused them, and what you changed. Use docs/evidence/user-test.md.]**
 
 ## References
 
-1.
+1. Meyerowitz-Katz, G., et al. (2020). Rates of Attrition and Dropout in App-Based Interventions for Chronic Disease: Systematic Review and Meta-Analysis. *Journal of Medical Internet Research*, 22(9), e20283. https://www.jmir.org/2020/9/e20283/
+2. Business of Apps. Health & Fitness App Benchmarks. https://www.businessofapps.com/data/health-fitness-app-benchmarks/
+3. Christian, T. J. (2012). Trade-Offs Between Commuting Time and Health-Related Activities. *Journal of Urban Health*. https://pmc.ncbi.nlm.nih.gov/articles/PMC3462828
+4. Cordeiro, F., Epstein, D. A., Thomaz, E., Bales, E., Jagannathan, A. K., Abowd, G. D., & Fogarty, J. (2015). Barriers and Negative Nudges: Exploring Challenges in Food Journaling. *CHI 2015*. https://pmc.ncbi.nlm.nih.gov/articles/PMC4755274
+5. Sharif, M. A., & Shu, S. B. (2017). The Benefits of Emergency Reserves: Greater Preference and Persistence for Goals That Have Slack with a Cost. *Journal of Marketing Research*, 54(3), 495–509. https://doi.org/10.1509/jmr.15.0231
+6. Solin. MyFitnessPal Reviews: What 450 Recent Reviewers Say. https://www.solin.stream/guides/myfitnesspal-reviews
 
 ---
 
@@ -95,4 +134,5 @@
 
 | Tool used | What it was used for | How I checked its output |
 |---|---|---|
-| | | |
+| Claude Code | Suggested three possible customers, from which I chose one. Proposed the product idea, found the published sources, wrote the app code and tests, and drafted this report. | **[TO DO: what you actually checked, for example sources opened, claims changed, code read, tests run]** |
+| Google Gemini API | The AI inside the app. | The Q3 test table. **[TO DO]** |
