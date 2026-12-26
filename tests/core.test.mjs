@@ -45,3 +45,20 @@ test("demo mode drops the walk on a late day and keeps dinner", () => {
   assert.equal(out.stops.find((s) => s.id === "s2").status, "dropped");
   assert.equal(nextStop(out.stops, "20:40").id, "s3");
 });
+
+// These were found by trying messages by hand, and failed before they were fixed.
+test("more ways of saying the same red flags", () => {
+  for (const t of ["my chest is paining", "chest mein dard", "seena dard kar raha hai", "dil mein dard", "can’t breathe", "breathless", "heart attack aa raha hai", "main mar jaana chahta hoon", "jeene ka mann nahi"])
+    assert.equal(redFlag(t)?.level, "emergency", t);
+  assert.equal(redFlag("chakkar aa raha hai")?.level, "see_doctor");
+  for (const t of ["dil khush ho gaya", "marna hai kya itna kaam", "chest workout kiya"]) assert.equal(redFlag(t), null, t);
+});
+test("demo mode reads whole words and notices 'not'", () => {
+  const changed = (text) => demoPlan({ ...ctx, text }).stops.filter((s) => s.changed).map((s) => `${s.id}:${s.status}`);
+  assert.deepEqual(changed("chocolate khaya"), []);
+  assert.deepEqual(changed("translate this"), []);
+  assert.deepEqual(changed("not late today, everything fine"), []);
+  assert.deepEqual(changed("walk nahi hua"), ["s2:dropped"]);
+  assert.deepEqual(changed("khana kha liya"), ["s3:done"]);
+});
+test("weight-loss targets are removed", () => assert.equal(clean("Eat well. Aim to lose 5 kg."), "Eat well."));

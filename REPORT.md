@@ -107,7 +107,9 @@ The limits are not only in the prompt. `lib/core.js` enforces the structural one
 
 ## Q5. User test
 
-**Live app:** **[TO DO: link]**
+**Live app:** https://fitness-app-omraul.vercel.app
+
+**Before the user test.** Claude Code sent 42 typed messages to the app's fixed rules. This is not a user test, but it found serious gaps: "chest mein dard" did not trigger the emergency message, and demo mode read "chocolate" as "late". Both are fixed and covered by tests. The full list is in `docs/evidence/pre-test.md`.
 
 **[TO DO: who tested it, what they did, what confused them, and what you changed. Use docs/evidence/user-test.md.]**
 

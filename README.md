@@ -4,7 +4,7 @@
 
 > **For people in a new job with a long commute who keep restarting health plans: say how the day is going, and the plan reroutes to fit it.**
 
-- **Live app:** [add the Vercel link]
+- **Live app:** https://fitness-app-omraul.vercel.app
 - **Report:** [REPORT.md](REPORT.md)
 
 ## What it does
