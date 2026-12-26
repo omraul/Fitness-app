@@ -1,0 +1,12 @@
+{
+  "name": "next-stop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "test": "node --test tests/core.test.mjs tests/api.test.mjs",
+    "test:ai": "node tests/run-ai-inputs.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
