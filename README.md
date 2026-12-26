@@ -11,6 +11,8 @@
 
 A day is a line with at most four stops. When the day goes wrong, send one messy message, voice note or photo ("late ho gaya, abhi train mein hoon"). The AI shrinks, moves or drops stops. Nothing missed is carried over. If it sees a pattern, it asks before remembering it.
 
+**Current status:** the live app runs in demo mode, with fixed rules instead of AI, because the Gemini key is not set on the host. Voice and photos are off until it is.
+
 To see it quickly, open the app and choose **Try the sample evening**.
 
 ## Deploy (about 5 minutes)
