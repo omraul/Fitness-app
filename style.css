@@ -1,0 +1,96 @@
+@font-face { font-family: Overpass; src: url(fonts/overpass.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --bg: #f3f6f9; --card: #fff; --ink: #17191c; --soft: #535d69; --rule: #c9d2dc;
+  --line: #0b4a8f; --on-line: #fff; --sign: #ffc91f; --sign-ink: #17191c; --alert: #b3231b; --alert-bg: #fdeceb;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #11161c; --card: #1b222b; --ink: #eef2f6; --soft: #a9b4c0; --rule: #394654; --line: #77b2f2; --on-line: #0d1a28; --alert: #ff9a92; --alert-bg: #3a1c1b; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.45 Overpass, system-ui, sans-serif; }
+#app { max-width: 520px; margin: 0 auto; padding: 0 18px 28px; min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(32px, 9vw, 42px); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; margin: 26px 0 14px; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 750; margin: 28px 0 14px; }
+h3 { font-size: 16px; margin: 20px 0 4px; }
+.lead { font-size: 18px; color: var(--soft); margin-bottom: 22px; }
+.top { display: flex; justify-content: space-between; align-items: center; min-height: 58px; }
+.brand { font-size: 20px; font-weight: 850; letter-spacing: -.01em; }
+.mode { font-size: 15px; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; }
+
+button { font: 650 16px/1.2 Overpass, system-ui, sans-serif; min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; color: var(--ink); background: none; }
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--line); outline-offset: 2px; }
+button:disabled { opacity: .55; cursor: default; }
+.primary { background: var(--line); color: var(--on-line); }
+.secondary { border-color: var(--rule); background: var(--card); }
+.plain { padding: 10px 0; text-decoration: underline; text-underline-offset: 3px; }
+.danger { border-color: var(--alert); color: var(--alert); }
+
+.composer { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 12px; }
+.composer textarea { width: 100%; border: 0; resize: none; background: none; color: var(--ink); font: inherit; padding: 2px; field-sizing: content; min-height: 54px; max-height: 180px; }
+.composer textarea:focus-visible { outline: none; }
+.composer:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--line) 30%, transparent); }
+textarea::placeholder { color: var(--soft); opacity: 1; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.actions .primary { margin-left: auto; }
+.mic.on { background: var(--alert); color: var(--bg); border-color: var(--alert); }
+.attached { display: flex; align-items: center; gap: 12px; }
+.attached img { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; }
+.err { color: var(--alert); font-size: 15px; margin-top: 8px; }
+.or { margin: 28px 0 32px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.or p { color: var(--soft); margin-bottom: 12px; }
+
+.clock { color: var(--soft); margin: 4px 0 10px; }
+/* Modelled on a railway platform name board: yellow, black type, posts below. */
+.sign { background: var(--sign); color: var(--sign-ink); border-radius: 6px; padding: 18px 20px 20px; position: relative; margin-bottom: 26px; }
+.sign::before, .sign::after { content: ""; position: absolute; top: 100%; width: 8px; height: 16px; background: var(--soft); }
+.sign::before { left: 16%; } .sign::after { right: 16%; }
+.sign .when { font-weight: 650; font-variant-numeric: tabular-nums; }
+.sign h1 { font-size: clamp(29px, 8.4vw, 38px); margin: 4px 0 8px; }
+.sign .alt { margin-top: 10px; padding-top: 10px; border-top: 2px solid rgb(0 0 0 / .18); }
+.sign button { color: var(--sign-ink); }
+.sign .primary { background: var(--sign-ink); color: #fff; margin: 0; }
+.sign .secondary { background: none; border-color: rgb(0 0 0 / .4); }
+.sign button:focus-visible { outline-color: var(--sign-ink); }
+.sign .actions { margin-top: 16px; }
+
+.said { background: var(--card); border-radius: 10px; padding: 14px 16px; border: 1px solid var(--rule); }
+.said .you { color: var(--soft); font-size: 15px; margin-bottom: 4px; overflow-wrap: anywhere; }
+.said .q { font-weight: 650; margin-top: 6px; }
+.said .notice { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.said.alert { background: var(--alert-bg); border-color: var(--alert); font-weight: 600; }
+.said a { color: inherit; }
+.busy { color: var(--soft); }
+
+.line { list-style: none; margin: 0; padding: 0; }
+.stop { display: grid; grid-template-columns: 52px 26px 1fr; gap: 0 10px; position: relative; padding-bottom: 22px; }
+.stop time { font-variant-numeric: tabular-nums; font-weight: 650; padding-top: 1px; }
+.dot { width: 22px; height: 22px; border-radius: 50%; border: 5px solid var(--line); background: var(--bg); z-index: 1; margin: 1px 2px; }
+.stop::before { content: ""; position: absolute; left: 72px; top: 8px; bottom: -8px; width: 6px; background: var(--line); }
+.stop:last-child::before { display: none; }
+.stop h3 { margin: 0; font-size: 17px; font-weight: 700; }
+.stop p { color: var(--soft); font-size: 16px; }
+.stop .why { color: var(--ink); }
+.stop.done .dot { background: var(--line); }
+.stop.next .dot { background: var(--sign); }
+.stop.off h3, .stop.off time { color: var(--soft); font-weight: 500; }
+.stop.off .dot { border-color: var(--rule); }
+.stop.changed h3 { text-decoration: underline; text-decoration-color: var(--sign); text-decoration-thickness: 4px; text-underline-offset: 4px; }
+.stop button { font-size: 15px; padding: 8px 0; }
+
+.dock { position: sticky; bottom: 0; padding: 10px 0 calc(12px + env(safe-area-inset-bottom)); background: var(--bg); z-index: 2; }
+footer { color: var(--soft); font-size: 14px; margin-top: 18px; }
+dialog { border: 0; border-radius: 12px; padding: 22px; background: var(--card); color: var(--ink); width: min(460px, calc(100vw - 32px)); }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+dialog h2 { margin-top: 0; }
+dialog ul { padding: 0; margin: 0; list-style: none; }
+dialog li { display: flex; justify-content: space-between; gap: 14px; align-items: center; }
+dialog .actions { margin-top: 22px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: no-preference) {
+  .stop.changed .dot { animation: arrive .5s ease-out; }
+  @keyframes arrive { from { transform: scale(1.7); } }
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Next Stop: a health plan that reroutes</title>
+<meta name="description" content="For people with a new job and a long commute. Say how the day is going and the plan changes to fit.">
+<meta name="theme-color" content="#ffc91f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <strong class="brand">Next Stop</strong>
+    <button id="menuBtn" class="plain" hidden>Your data</button>
+  </header>
+  <p id="mode" class="mode" role="status" hidden></p>
+
+  <main id="start" hidden>
+    <h1>Your day will change. Your plan should too.</h1>
+    <p class="lead">For a new job and a long commute. Describe a normal weekday, in any mix of Hindi and English, and get a line with four small stops at most.</p>
+    <div id="startDock"></div>
+    <div class="or">
+      <p>Only looking? Open a made-up person's Thursday at 8:40 pm, with three weeks of history.</p>
+      <button id="sampleBtn" class="secondary">Try the sample evening</button>
+    </div>
+  </main>
+
+  <main id="day" hidden>
+    <p id="clock" class="clock"></p>
+    <section id="sign" class="sign" aria-live="polite"></section>
+    <section id="said" class="said" aria-live="polite" hidden></section>
+    <h2>Today's line</h2>
+    <ol id="line" class="line"></ol>
+    <div id="dayDock" class="dock"></div>
+  </main>
+
+  <footer>Not medical advice. Next Stop can't diagnose or prescribe. For any symptom or condition, see a doctor. Emergency: 112. Please use made-up details, as messages are sent to Google's Gemini AI.</footer>
+</div>
+
+<template id="dockTpl">
+  <form class="composer">
+    <label class="sr" for="msg">Message</label>
+    <textarea id="msg" rows="2" maxlength="1000"></textarea>
+    <div class="attached" hidden><img alt="Attached photo"><button type="button" class="plain remove">Remove photo</button></div>
+    <div class="actions">
+      <button type="button" class="secondary mic">Speak</button>
+      <button type="button" class="secondary photo">Photo</button>
+      <input type="file" accept="image/*" hidden>
+      <button type="submit" class="primary">Send</button>
+    </div>
+    <p class="err" role="alert" hidden></p>
+  </form>
+</template>
+
+<dialog id="data">
+  <h2>Your data</h2>
+  <p>Everything is kept in this browser only. There is no account.</p>
+  <h3>What I go by</h3>
+  <p id="profileText"></p>
+  <h3>What I've learned</h3>
+  <ul id="learned"></ul>
+  <div class="actions">
+    <button id="wipe" class="danger">Delete and start again</button>
+    <button id="closeData" class="secondary">Close</button>
+  </div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
