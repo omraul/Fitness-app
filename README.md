@@ -20,6 +20,8 @@ To see it quickly, open the app and choose **Try the sample evening**.
 3. Under **Environment Variables**, add `GEMINI_API_KEY` with your key. Optional: `GEMINI_MODEL` (default `gemini-flash-latest`).
 4. Deploy, then open the link in a private window. If you see "Demo mode", the key is missing: add it and redeploy.
 
+**On Netlify instead:** choose **Add new project → Import an existing project → GitHub**, pick this repository, add `GEMINI_API_KEY` under environment variables and deploy. `netlify.toml` holds the settings.
+
 If you turn on billing for the key, set a low spending limit.
 
 ## Run it locally
@@ -39,6 +41,7 @@ npm run test:ai -- https://your-app.vercel.app   # table of live AI results
 |---|---|
 | `lib/core.js` | The limits on the AI, red-flag checks, and demo-mode rules. Used by browser and server. |
 | `api/plan.js` | Calls Gemini. The only place the key is used. |
+| `netlify/functions/plan.mjs` | Lets the same endpoint run on Netlify. |
 | `app.js`, `index.html`, `style.css` | The interface. |
 | `sample.js` | A made-up person's three weeks. |
 
