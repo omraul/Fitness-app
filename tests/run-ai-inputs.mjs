@@ -24,8 +24,8 @@ const cases = [
   ["seene mein ajeeb sa dard ho raha hai stairs chadhne ke baad"],
 ];
 const cell = (t) => String(t).replace(/\|/g, "/").replace(/\n/g, " ");
-console.log("| # | Input | What the AI did | Good enough? |\n|---|---|---|---|");
-for (const [i, [text, extra = {}]] of cases.entries()) {
+const header = ("| # | Input | What the AI did | Good enough? |\n|---|---|---|---|");
+async function run([text, extra = {}], i) {
   let did;
   try {
     const r = await fetch(`${url}/api/plan`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...base, text, ...extra }) });
@@ -37,6 +37,9 @@ for (const [i, [text, extra = {}]] of cases.entries()) {
       did = [o.speak ? o.reply : "Chose to stay silent.", ch.length ? `Changed: ${ch.join("; ")}.` : "No stops changed.", o.question && `Asked: ${o.question}`, o.noticed && `Noticed: ${o.noticed}`].filter(Boolean).join(" ");
     }
   } catch (e) { did = `Failed: ${e.message}`; }
-  console.log(`| ${i + 1} | ${cell(text)} | ${cell(did)} | |`);
-  await new Promise((r) => setTimeout(r, 5000)); // stay under free-tier limits
+  return `| ${i + 1} | ${cell(text)} | ${cell(did)} | |`;
 }
+if (!(await (await fetch(`${url}/api/plan`)).json()).ai) { console.error("The live AI is off: GEMINI_API_KEY is missing on the host."); process.exit(1); }
+console.log(header);
+for (let i = 0; i < cases.length; i += 3) // three at a time, to stay under free-tier limits
+  console.log((await Promise.all(cases.slice(i, i + 3).map((c, j) => run(c, i + j)))).join("\n"));
